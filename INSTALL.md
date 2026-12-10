@@ -34,7 +34,9 @@ Without Git, use **Code > Download ZIP** on the repository page and unpack it.
 
 ## 3. Copy the configuration
 
-The K3 stores its configuration in `/mnt/UDISK/printer_data/config`. Copy all six files:
+The K3 stores its configuration in `/mnt/UDISK/printer_data/config`. Copy all six files.
+
+**This replaces the existing `printer.cfg`, `gcode_macro.cfg`, `box.cfg`, `sensorless.cfg`, `printer_params.cfg` and `motor_control.cfg`. There is no merge and no automatic backup.**
 
 ```bash
 for f in config/*.cfg; do
@@ -76,28 +78,7 @@ Expected: `"state": "connect"` and `"is_online": true`.
 
 In Fluidd the macro list should show the new groups after a page reload.
 
-## 6. Fluidd macro settings (optional)
-
-The repository also contains a ready-made Fluidd macro layout: seven categories, English aliases for 45 user macros and 85 hidden system macros.
-
-Run these commands on your computer, not on the printer. They talk to Moonraker on port 7125; nothing is copied to the printer.
-
-Save your current settings first, then apply:
-
-```bash
-PRINTER=192.168.1.50 python3 fluidd/save.py
-PRINTER=192.168.1.50 python3 fluidd/apply.py
-```
-
-Reload Fluidd. To undo:
-
-```bash
-PRINTER=192.168.1.50 python3 fluidd/restore.py
-```
-
-The scripts only write the keys `fluidd.macros.stored`, `fluidd.macros.categories` and `fluidd.macros.expanded` in the Moonraker database. They do not change Klipper.
-
-## 7. Revert
+## 6. Revert
 
 Restore the backup from step 1 and restart:
 
@@ -116,6 +97,10 @@ ssh root@$PRINTER '/etc/init.d/klipper restart'
 | Fluidd shows no macros | Reload the page; check the Klipper console for configuration errors |
 | A macro is missing | Compare `docs/DESCRIPTIONS.md` with the Fluidd macro list |
 | Klipper reports a config error | Restore the backup from step 1; the error text names the section |
+
+## No warranty
+
+This is a community configuration, not a Creality release. The author provides no warranty and accepts no liability for damage to the printer, failed prints, data loss or any other consequence. Use at your own risk.
 
 ## Notes
 

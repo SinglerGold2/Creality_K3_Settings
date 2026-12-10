@@ -11,7 +11,9 @@ fi
 [ -n "$PRINTER" ] || { echo "No printer address."; exit 1; }
 
 echo "Printer: $PRINTER"
-echo "This copies six files to /mnt/UDISK/printer_data/config and restarts Klipper."
+echo "This REPLACES printer.cfg, gcode_macro.cfg, box.cfg, sensorless.cfg, printer_params.cfg"
+echo "and motor_control.cfg in /mnt/UDISK/printer_data/config and restarts Klipper."
+echo "A backup is written to k3-config-backup-*.tgz first."
 read -r -p "Continue? [y/N] " ok
 [ "$ok" = "y" ] || [ "$ok" = "Y" ] || { echo "Aborted."; exit 0; }
 

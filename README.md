@@ -14,7 +14,6 @@ The configuration was rebuilt from the vendor files without changing a single va
 | `config/sensorless.cfg` | Sensorless homing helpers |
 | `config/printer_params.cfg` | Product parameters and fan feedback |
 | `config/motor_control.cfg` | Motor control options (not included by default) |
-| `fluidd/macros.json` | Fluidd macro categories, aliases and visibility |
 | `docs/` | Change list, verification report and macro descriptions |
 
 ## Compatibility
@@ -26,6 +25,10 @@ The configuration was rebuilt from the vendor files without changing a single va
 - Klipper vendor build, Moonraker API 1.0.5, Fluidd 1.30.0
 
 These files are for the K3. Do not use them on a K2, K1, Ender or another model, even if the vendor header says otherwise. The Creality headers are shared templates and can be misleading: `printer_params.cfg` says 300 x 300 x 300 and `motor_control.cfg` says 350 x 350 x 350, while the K3 build volume is 260 x 260 x 260.
+
+## Before you install
+
+The six files in `config/` replace the existing files of the same name in `/mnt/UDISK/printer_data/config`. There is no merge and no automatic backup. Back up the current configuration first; the command is in the install guide.
 
 ## Installation
 
@@ -46,21 +49,10 @@ Short version:
 - `motor_control.cfg` is copied but not included by default; the include line in `printer.cfg` is commented out.
 - The configuration is built for the K3 with the four-nozzle tool changer. Do not mix it with files from another firmware version.
 
-## Fluidd macros
-
-`fluidd/macros.json` contains seven categories, 45 visible macros with English aliases, and 85 hidden system macros. Fluidd stores this in the Moonraker database under `fluidd.macros.*`. The scripts in `fluidd/` can save, apply and restore the settings:
-
-```bash
-PRINTER=192.168.1.50 python3 fluidd/save.py
-PRINTER=192.168.1.50 python3 fluidd/apply.py
-PRINTER=192.168.1.50 python3 fluidd/restore.py
-```
-
 ## Repository layout
 
 ```text
 config/    Klipper configuration files
-fluidd/    Fluidd macro settings and scripts
 docs/      Change list, verification and macro descriptions
 tools/     Optional install helper
 ```
@@ -74,6 +66,6 @@ The change list in `docs/CHANGES.md` shows every moved section and every transla
 - Original configuration: Creality, from the K3 firmware.
 - Restructuring, translation and documentation: SinglerGold2.
 
-## Disclaimer
+## No warranty
 
-Use at your own risk. This is a community configuration, not a Creality release. Check the files against your own printer before installing, and keep the backup until you have printed successfully.
+This is a community configuration, not a Creality release. The author provides no warranty and accepts no liability for damage to the printer, failed prints, data loss or any other consequence. Check the files against your own printer before installing and keep the backup until you have printed successfully. Use at your own risk.

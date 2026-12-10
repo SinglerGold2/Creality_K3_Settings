@@ -34,7 +34,9 @@ Ohne Git auf der Repository-Seite **Code > Download ZIP** wählen und entpacken.
 
 ## 3. Konfiguration kopieren
 
-Der K3 legt seine Konfiguration unter `/mnt/UDISK/printer_data/config` ab. Alle sechs Dateien kopieren:
+Der K3 legt seine Konfiguration unter `/mnt/UDISK/printer_data/config` ab. Alle sechs Dateien kopieren.
+
+**Damit werden die vorhandenen `printer.cfg`, `gcode_macro.cfg`, `box.cfg`, `sensorless.cfg`, `printer_params.cfg` und `motor_control.cfg` ersetzt. Es gibt keine Zusammenführung und keine automatische Sicherung.**
 
 ```bash
 for f in config/*.cfg; do
@@ -76,28 +78,7 @@ Erwartet: `"state": "connect"` und `"is_online": true`.
 
 In Fluidd zeigt die Makroliste nach dem Neuladen die neuen Gruppen.
 
-## 6. Fluidd-Makros (optional)
-
-Das Repository enthält eine fertige Fluidd-Makroordnung: sieben Kategorien, englische Aliasse für 45 Benutzermakros und 85 ausgeblendete Systemmakros.
-
-Die Skripte laufen auf deinem Rechner, nicht auf dem Drucker. Sie sprechen Moonraker auf Port 7125 an; auf den Drucker wird nichts kopiert.
-
-Zuerst den aktuellen Stand sichern, dann anwenden:
-
-```bash
-PRINTER=192.168.1.50 python3 fluidd/save.py
-PRINTER=192.168.1.50 python3 fluidd/apply.py
-```
-
-Danach Fluidd neu laden. Rückweg:
-
-```bash
-PRINTER=192.168.1.50 python3 fluidd/restore.py
-```
-
-Die Skripte schreiben nur die Schlüssel `fluidd.macros.stored`, `fluidd.macros.categories` und `fluidd.macros.expanded` in die Moonraker-Datenbank. Klipper bleibt unberührt.
-
-## 7. Zurückstellen
+## 6. Zurückstellen
 
 Die Sicherung aus Schritt 1 zurücklegen und neu starten:
 
@@ -116,6 +97,10 @@ ssh root@$PRINTER '/etc/init.d/klipper restart'
 | Fluidd zeigt keine Makros | Seite neu laden; Klipper-Konsole auf Konfigurationsfehler prüfen |
 | Ein Makro fehlt | `docs/DESCRIPTIONS.md` mit der Fluidd-Liste vergleichen |
 | Klipper meldet einen Konfigurationsfehler | Sicherung aus Schritt 1 zurücklegen; die Meldung nennt den Abschnitt |
+
+## Keine Garantie
+
+Dies ist eine Community-Konfiguration, keine Creality-Version. Der Autor übernimmt keine Garantie und keine Haftung für Schäden am Drucker, fehlgeschlagene Drucke, Datenverlust oder andere Folgen. Die Nutzung erfolgt auf eigenes Risiko.
 
 ## Hinweise
 
