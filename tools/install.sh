@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Optional install helper for the Creality K3 configuration.
-# It backs up the current config, copies the six files and restarts Klipper.
+# It copies the six files and restarts Klipper.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -11,16 +11,11 @@ fi
 [ -n "$PRINTER" ] || { echo "No printer address."; exit 1; }
 
 echo "Printer: $PRINTER"
-echo "This REPLACES printer.cfg, gcode_macro.cfg, box.cfg, sensorless.cfg, printer_params.cfg"
-echo "and motor_control.cfg in /mnt/UDISK/printer_data/config and restarts Klipper."
-echo "The new files are saved to k3-config-installed-*.tgz first."
+echo "This replaces printer.cfg, gcode_macro.cfg, box.cfg, sensorless.cfg,"
+echo "printer_params.cfg and motor_control.cfg in /mnt/UDISK/printer_data/config."
+echo "Back up your current configuration first."
 read -r -p "Continue? [y/N] " ok
 [ "$ok" = "y" ] || [ "$ok" = "Y" ] || { echo "Aborted."; exit 0; }
-
-BACKUP="k3-config-installed-$(date +%Y%m%d-%H%M%S).tgz"
-echo "Saving new files: $BACKUP"
-tar czf "$BACKUP" config
-[ -s "$BACKUP" ] || { echo "Saving the new files failed."; exit 1; }
 
 echo "Copying files"
 for f in config/*.cfg; do
@@ -41,11 +36,9 @@ for i in $(seq 1 40); do
 done
 
 if [ "$state" != "ready" ]; then
-  echo "Klipper is not ready. Restore your own backup or the firmware original, then run:"
-  echo "  ssh root@$PRINTER '/etc/init.d/klipper restart'"
+  echo "Klipper is not ready. Copy your old files back and restart Klipper."
   exit 1
 fi
 
 echo "Done. Check the CFS box:"
 echo "  curl -s \"http://$PRINTER:7125/printer/objects/query?box\""
-echo "New files saved as $BACKUP"

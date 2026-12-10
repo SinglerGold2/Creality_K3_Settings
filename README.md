@@ -46,7 +46,9 @@ The password may be unique to your printer. Use the one shown on your display. T
 
 ## Before you install
 
-The six files in `config/` replace the existing files of the same name in `/mnt/UDISK/printer_data/config`. There is no merge. The one-command installer saves the six new files to `/mnt/SDCARD/k3-config-installed-<date>.tgz`. It does not back up your current configuration; keep your own copy if you changed it.
+**Back up your current configuration first.** If something goes wrong, copy the old files back and restart Klipper.
+
+The six files in `config/` replace the existing files of the same name in `/mnt/UDISK/printer_data/config`. There is no merge.
 
 ## Installation
 
@@ -62,11 +64,11 @@ Short version:
 /usr/share/klippy-env/bin/python -c "import urllib.request;exec(urllib.request.urlopen('https://raw.githubusercontent.com/SinglerGold2/Creality_K3_Settings/main/scripts/install.py').read())"
 ```
 
-The installer saves the six new files to `/mnt/SDCARD/k3-config-installed-<date>.tgz`, replaces the six files, restarts Klipper and checks that the printer is `ready` and the CFS box is `connect`. It does not back up or restore the current configuration. The printer needs internet access to GitHub; without it, use the manual steps in the install guide. On Windows, WinSCP can copy the files with the **SCP** protocol. On macOS and Linux, use the terminal: the K3 has no SFTP, so Finder, Cyberduck, FileZilla and Nautilus cannot connect. Both walkthroughs are in `INSTALL.md` and `INSTALL.de.md`.
+The installer replaces the six files, restarts Klipper and checks that the printer is `ready` and the CFS box is `connect`. The printer needs internet access to GitHub; without it, use the manual steps in the install guide. On Windows, WinSCP can copy the files with the **SCP** protocol. On macOS and Linux, use the terminal: the K3 has no SFTP, so Finder, Cyberduck, FileZilla and Nautilus cannot connect. Both walkthroughs are in `INSTALL.md` and `INSTALL.de.md`.
 
 ## Important notes
 
-- **Keep your own copy.** If you have changed the configuration yourself, save it before installing. The vendor original is captured once per firmware version, right after the update.
+- **Back up first.** Save your current configuration before installing. If something goes wrong, copy the old files back.
 - On this firmware, `FIRMWARE_RESTART` can fail with `Can not update MCU rpi config as it is shutdown`. Use `/etc/init.d/klipper restart` instead.
 - After a restart, check that the CFS box is connected. If it is not, power-cycle the printer.
 - `motor_control.cfg` is copied but not included by default; the include line in `printer.cfg` is commented out.

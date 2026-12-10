@@ -42,13 +42,13 @@ The printer has Python but no `wget`, `curl` or `tar`. The installer uses the Kl
 
 3. Type `yes` when asked.
 
-The installer saves the six new files to `/mnt/SDCARD/k3-config-installed-<date>.tgz`, replaces the six files in `/mnt/UDISK/printer_data/config`, restarts Klipper with `/etc/init.d/klipper restart` and waits for `ready`. It does not back up or restore your current configuration. If Klipper does not come up, restore your own copy or the firmware original. Review `scripts/install.py` in the repository before running it.
+The installer replaces the six files in `/mnt/UDISK/printer_data/config`, restarts Klipper with `/etc/init.d/klipper restart` and waits for `ready`. **Back up your current configuration first.** If something goes wrong, copy the old files back and restart Klipper. Review `scripts/install.py` in the repository before running it.
 
 ## Manual install
 
-## 1. Save your own changes (optional)
+## 1. Back up the current configuration
 
-If you have changed the configuration yourself, save it now. The vendor original is captured once per firmware version, right after the update. The archive contains the complete `config` folder:
+Back up the current configuration before installing. If something goes wrong, copy the files back and restart Klipper. The archive contains the complete `config` folder:
 
 ```bash
 PRINTER=192.168.1.50

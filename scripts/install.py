@@ -2,12 +2,11 @@
 """Install the Creality K3 configuration from GitHub.
 
 Runs on the printer with the Klippy Python 3 environment. It downloads the
-repository tarball, replaces the six config files, saves a copy of the new
-files and restarts Klipper.
+repository tarball, replaces the six config files, restarts Klipper and checks
+the result.
 
-The current configuration is not backed up. Keep your own copy if you changed
-it. The vendor original is captured once per firmware version, right after the
-firmware update.
+Back up your current configuration first. If something goes wrong, copy the old
+files back and restart Klipper.
 
 Use --dry-run (or K3_DRY_RUN=1) to download and inspect without writing.
 """
@@ -60,21 +59,6 @@ def extract(data):
     return found
 
 
-def save_installed(files):
-    stamp = time.strftime('%Y%m%d-%H%M%S')
-    path = f'/mnt/SDCARD/k3-config-installed-{stamp}.tgz'
-    if os.path.exists(path):
-        raise SystemExit('refusing to overwrite ' + path)
-    with tarfile.open(path, 'w:gz') as archive:
-        for name in FILES:
-            data = files[name]
-            info = tarfile.TarInfo('config/' + name)
-            info.size = len(data)
-            info.mtime = int(time.time())
-            archive.addfile(info, io.BytesIO(data))
-    return path
-
-
 def wait_ready(timeout=90):
     end = time.time() + timeout
     while time.time() < end:
@@ -88,25 +72,17 @@ def wait_ready(timeout=90):
     return False
 
 
-def restart():
-    subprocess.call(['/etc/init.d/klipper', 'restart'])
-
-
 def main():
     say('Creality K3 configuration installer')
+    say('Back up your current configuration first.')
     say('This replaces the six files in ' + CONFIG + '.')
-    say('Your current configuration is not backed up. Keep your own copy if you changed it.')
     if not os.path.isdir(CONFIG):
         raise SystemExit('config path not found: ' + CONFIG)
-    if DRY:
-        say('dry run: nothing is written')
-    else:
-        if input('Type yes to continue: ').strip().lower() != 'yes':
-            raise SystemExit('aborted')
+    if not DRY and input('Type yes to continue: ').strip().lower() != 'yes':
+        raise SystemExit('aborted')
 
     files = extract(download())
     say('downloaded ' + str(len(files)) + ' files')
-
     if DRY:
         for name in FILES:
             say('  ' + name + ': ' + str(len(files[name])) + ' bytes')
@@ -115,15 +91,12 @@ def main():
     for name in FILES:
         with open(os.path.join(CONFIG, name), 'wb') as handle:
             handle.write(files[name])
-    saved = save_installed(files)
-    say('new files saved: ' + saved)
-    say('restarting Klipper')
-    restart()
+    say('files copied, restarting Klipper')
+    subprocess.call(['/etc/init.d/klipper', 'restart'])
 
     if not wait_ready():
         say('Klipper did not become ready.')
-        say('Restore your own backup or the firmware original, then run:')
-        say('  /etc/init.d/klipper restart')
+        say('Copy your old files back and restart Klipper.')
         raise SystemExit(1)
 
     say('Klipper is ready')
