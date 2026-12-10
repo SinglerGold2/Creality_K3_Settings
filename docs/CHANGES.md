@@ -562,3 +562,6 @@ Geänderte Zeilen (nur Kommentare):
 
 1 geänderte Zeilen in `motor_control.cfg`.
 
+## PID-Makros
+
+`BEDPID`, `NOZZLE_PID` und `NOZZLE_PID_HIGH` nehmen jetzt `TARGET` und `NOZZLE` als Parameter an. Die Defaults bleiben 100, 230 und 320 Grad; `NOZZLE` waehlt `extruder` bis `extruder3`. Dadurch 13 zusaetzliche Codezeilen in `gcode_macro.cfg`.

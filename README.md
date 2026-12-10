@@ -4,7 +4,7 @@
 
 A function-grouped Klipper configuration for the **Creality K3 (F039)** with CFS-Nano and four nozzles.
 
-The configuration was rebuilt from the vendor files without changing a single value, pin or macro body. Chinese vendor comments were translated to English, every macro has an English `description`, and the files carry a short header with the firmware version and the project link.
+The configuration was rebuilt from the vendor files without changing any pin or print value. The PID tuning macros now take `NOZZLE` and `TARGET` parameters; the other macro bodies are unchanged. Chinese vendor comments were translated to English, every macro has an English `description`, and the files carry a short header with the firmware version and the project link.
 
 ## What is included
 
@@ -99,7 +99,7 @@ tools/     Optional install helper
 
 ## Verification
 
-The change list in `docs/CHANGES.md` shows every moved section and every translated comment. `docs/COMPARISON.md` documents that the code lines are unchanged: 546 lines in `printer.cfg`, 1843 in `gcode_macro.cfg`, 206 in `box.cfg`, 155 in `sensorless.cfg`, 18 in `printer_params.cfg` and 67 in `motor_control.cfg`, excluding comments and macro descriptions.
+The change list in `docs/CHANGES.md` shows every moved section and every translated comment. `docs/COMPARISON.md` documents the code lines: 546 in `printer.cfg`, 1856 in `gcode_macro.cfg`, 206 in `box.cfg`, 155 in `sensorless.cfg`, 18 in `printer_params.cfg` and 67 in `motor_control.cfg`, excluding comments and macro descriptions. All are unchanged except the 13 lines added by the parameterized PID macros.
 
 ## Credits
 

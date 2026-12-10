@@ -106,10 +106,10 @@ Neue Abschnittsreihenfolge:
 
 ## gcode_macro.cfg
 
-- Zeilen: alt 2321, neu 2458 (Differenz 137 durch Trennzeilen, Kopf und Beschreibungen)
+- Zeilen: alt 2321, neu 2465 (Differenz 144 durch Trennzeilen, Kopf, Beschreibungen und PID-Parameter)
 - Abschnitte: alt 109, neu 109
 - Abschnittsnamen identisch: ja
-- Codezeilen (ohne Kommentare): alt 1843, neu 1843, identisch: ja
+- Codezeilen (ohne Kommentare): alt 1843, neu 1856, identisch: nein (+13 durch die variablen PID-Makros)
 - Kommentarzeilen: alt 304, neu 342
 - Trennzeilen mit Titel: 9 Bloecke
 - Beschreibungen (`description:`): 105
