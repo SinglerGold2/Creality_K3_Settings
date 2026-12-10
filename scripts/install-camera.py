@@ -12,7 +12,7 @@ import socket
 import struct
 import urllib.request
 
-TARGET = '/mnt/SDCARD/cxsw/creality/userdata/delay_image/video/camera.html'
+TARGET = '/mnt/SDCARD/cxsw/printer_data/gcodes/camera.html'
 API = 'http://127.0.0.1:7125'
 NAME = 'Creality CAM'
 
@@ -89,7 +89,7 @@ def main():
         'location': 'printer',
         'service': 'iframe',
         'target_fps': 15,
-        'stream_url': f'http://{ip}/downloads/video/camera.html',
+        'stream_url': f'http://{ip}/downloads/gcode/camera.html',
         'snapshot_url': '',
         'flip_horizontal': False,
         'flip_vertical': False,
