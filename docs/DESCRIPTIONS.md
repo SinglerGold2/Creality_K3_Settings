@@ -106,9 +106,9 @@ Stand: 2026-12-10. Englische `description:`-Zeilen für Fluidd.
 | `OBSERVABLE_FULL_PROCESS_TEST` | Run the full observable process test. |
 | `PROBE_AND_ECS_XY` | Probe Z and run the ECS XY calibration. |
 | `ECS_XY_RUN` | Run the ECS XY calibration at the current position. |
-| `BEDPID` | Tune the bed PID controller. |
-| `NOZZLE_PID` | Tune the nozzle PID at the normal temperature. |
-| `NOZZLE_PID_HIGH` | Tune the nozzle PID at the high temperature. |
+| `BEDPID` | Tune the bed PID controller at TARGET. |
+| `NOZZLE_PID` | Tune a nozzle PID at TARGET. NOZZLE is 0 to 3. |
+| `NOZZLE_PID_HIGH` | Tune a nozzle PID at 320 degrees. NOZZLE is 0 to 3. |
 | `MAINTENANCE_ITEM` | Update or display one maintenance counter. |
 | `RESPONSE_INFO` | Send an informational message to the console. |
 
