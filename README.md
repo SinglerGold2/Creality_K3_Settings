@@ -62,7 +62,7 @@ Short version:
 /usr/share/klippy-env/bin/python -c "import urllib.request;exec(urllib.request.urlopen('https://raw.githubusercontent.com/SinglerGold2/Creality_K3_Settings/main/scripts/install.py').read())"
 ```
 
-The installer backs up the current config to `/mnt/SDCARD/k3-config-backup-<date>.tgz`, replaces the six files, restarts Klipper and checks that the printer is `ready` and the CFS box is `connect`. On failure it restores the backup. The printer needs internet access to GitHub; without it, use the manual steps in the install guide.
+The installer backs up the current config to `/mnt/SDCARD/k3-config-backup-<date>.tgz`, replaces the six files, restarts Klipper and checks that the printer is `ready` and the CFS box is `connect`. On failure it restores the backup. The printer needs internet access to GitHub; without it, use the manual steps in the install guide. On Windows, WinSCP can copy the files with the **SCP** protocol; SFTP is not available on the K3. The walkthrough is in `INSTALL.md` and `INSTALL.de.md`.
 
 ## Important notes
 

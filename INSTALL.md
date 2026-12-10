@@ -122,6 +122,36 @@ ssh root@$PRINTER 'cd /mnt/UDISK/printer_data && tar xzf - config' < k3-config-b
 ssh root@$PRINTER '/etc/init.d/klipper restart'
 ```
 
+## Windows: copy with WinSCP
+
+WinSCP works with the **SCP** protocol. SFTP is not available on the K3, so do not use the default SFTP setting.
+
+1. Download the repository ZIP and unpack it.
+2. Enable root access on the display (step 0).
+3. In WinSCP create a site:
+   - File protocol: **SCP**
+   - Host name: printer IP
+   - Port number: 22
+   - User name: `root`
+   - Password: the one shown on the display
+4. Connect and accept the host key after checking it.
+5. Left panel: open the `config` folder from the unpacked repository. Right panel: open `/mnt/UDISK/printer_data/config`.
+6. Back up: select the six existing `.cfg` files and download them to the PC.
+7. Upload the six `.cfg` files from the repository `config/` folder into `/mnt/UDISK/printer_data/config` and confirm overwriting.
+8. Restart Klipper: open a terminal in WinSCP (**Commands > Open Terminal**) or use PowerShell, and run:
+
+```bash
+/etc/init.d/klipper restart
+```
+
+9. Verify in Fluidd that Klipper is `ready` and the CFS box is `connect`.
+
+If the SCP protocol fails, use the one-command installer over SSH or Windows OpenSSH. In PowerShell:
+
+```powershell
+type config\printer.cfg | ssh root@<printer-ip> "cat > /mnt/UDISK/printer_data/config/printer.cfg"
+```
+
 ## Troubleshooting
 
 | Symptom | What to do |
