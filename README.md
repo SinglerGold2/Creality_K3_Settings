@@ -26,6 +26,24 @@ The configuration was rebuilt from the vendor files without changing a single va
 
 These files are for the K3. Do not use them on a K2, K1, Ender or another model, even if the vendor header says otherwise. The Creality headers are shared templates and can be misleading: `printer_params.cfg` says 300 x 300 x 300 and `motor_control.cfg` says 350 x 350 x 350, while the K3 build volume is 260 x 260 x 260.
 
+## Enable root access on the printer
+
+The installation uses SSH as `root`. On the K3, root access has to be enabled on the touchscreen first.
+
+1. Open **System** and select **Root account**.
+2. Turn on **Root access**.
+3. Read the **Root Disclaimer**, tick the confirmation and accept.
+4. Wait about 30 seconds. A dialog shows **Account: root** and the password.
+5. The Root account page then shows the account, password, Fluid URL and Camera URL. Use these credentials for SSH.
+
+The password may be unique to your printer. Use the one shown on your display. The screenshots show an example printer; your address and password may differ.
+
+![System menu with Root account](docs/images/root-1-system.jpg)
+![Root access toggle](docs/images/root-2-toggle.jpg)
+![Root disclaimer](docs/images/root-3-disclaimer.jpg)
+![Password dialog](docs/images/root-4-password.jpg)
+![Root account page with credentials](docs/images/root-5-credentials.jpg)
+
 ## Before you install
 
 The six files in `config/` replace the existing files of the same name in `/mnt/UDISK/printer_data/config`. There is no merge and no automatic backup. Back up the current configuration first; the command is in the install guide.
@@ -53,7 +71,7 @@ Short version:
 
 ```text
 config/    Klipper configuration files
-docs/      Change list, verification and macro descriptions
+docs/      Change list, verification, macro descriptions and screenshots
 tools/     Optional install helper
 ```
 

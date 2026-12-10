@@ -5,11 +5,29 @@ Diese Anleitung installiert die Konfiguration auf einem Creality K3 über SSH. D
 ## Voraussetzungen
 
 - Creality K3 (F039) mit CFS-Nano und Vierdüsen-Wechsler
-- SSH-Zugang als `root` (Creality-Standard; ein eigenes Kennwort funktioniert genauso)
+- SSH-Zugang als `root`; den Root-Zugang zuerst am Display freischalten, siehe Schritt 0
 - Klipper, Moonraker und Fluidd laufen
 - Ein Terminal auf dem Rechner
 
 Ersetze `PRINTER` in den Befehlen durch die Adresse des Druckers, zum Beispiel `192.168.1.50`.
+
+## 0. Root-Zugang am Drucker freischalten
+
+Die Installation nutzt SSH als `root`. Am K3 muss der Root-Zugang zuerst am Display freigeschaltet werden.
+
+1. **System** öffnen und **Root account** wählen.
+2. **Root access** einschalten.
+3. Den **Root Disclaimer** lesen, das Häkchen setzen und bestätigen.
+4. Etwa 30 Sekunden warten. Ein Dialog zeigt **Account: root** und das Kennwort.
+5. Danach zeigt die Seite Root account Konto, Kennwort, Fluid URL und Camera URL. Diese Zugangsdaten gelten für SSH.
+
+Das Kennwort kann je Drucker verschieden sein. Immer das am Display angezeigte verwenden. Die Bilder zeigen einen Beispiel-Drucker; Adresse und Kennwort können abweichen.
+
+![Systemmenü mit Root account](docs/images/root-1-system.jpg)
+![Root access einschalten](docs/images/root-2-toggle.jpg)
+![Root Disclaimer](docs/images/root-3-disclaimer.jpg)
+![Kennwortdialog](docs/images/root-4-password.jpg)
+![Root account mit Zugangsdaten](docs/images/root-5-credentials.jpg)
 
 ## 1. Aktuelle Konfiguration sichern
 

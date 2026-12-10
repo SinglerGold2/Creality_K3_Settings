@@ -5,11 +5,29 @@ This guide installs the configuration on a Creality K3 over SSH. The printer mus
 ## Requirements
 
 - Creality K3 (F039) with CFS-Nano and the four-nozzle tool changer
-- SSH access as `root` (the Creality default; change it if you already use another password)
+- SSH access as `root`; enable root access on the touchscreen first, see step 0
 - Klipper, Moonraker and Fluidd running
 - A terminal on your computer
 
 Replace `PRINTER` in the commands with the printer address, for example `192.168.1.50`.
+
+## 0. Enable root access on the printer
+
+The installation uses SSH as `root`. On the K3, root access has to be enabled on the touchscreen first.
+
+1. Open **System** and select **Root account**.
+2. Turn on **Root access**.
+3. Read the **Root Disclaimer**, tick the confirmation and accept.
+4. Wait about 30 seconds. A dialog shows **Account: root** and the password.
+5. The Root account page then shows the account, password, Fluid URL and Camera URL. Use these credentials for SSH.
+
+The password may be unique to your printer. Use the one shown on your display. The screenshots show an example printer; your address and password may differ.
+
+![System menu with Root account](docs/images/root-1-system.jpg)
+![Root access toggle](docs/images/root-2-toggle.jpg)
+![Root disclaimer](docs/images/root-3-disclaimer.jpg)
+![Password dialog](docs/images/root-4-password.jpg)
+![Root account page with credentials](docs/images/root-5-credentials.jpg)
 
 ## 1. Back up the current configuration
 
