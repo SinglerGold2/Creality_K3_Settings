@@ -152,6 +152,46 @@ If the SCP protocol fails, use the one-command installer over SSH or Windows Ope
 type config\printer.cfg | ssh root@<printer-ip> "cat > /mnt/UDISK/printer_data/config/printer.cfg"
 ```
 
+## macOS and Linux: copy over SSH
+
+The K3 has no SFTP server. GUI tools that use SFTP (Finder, Cyberduck, FileZilla, Nautilus) cannot connect. Use the terminal.
+
+### Back up
+
+```bash
+ssh root@<printer-ip> 'tar czf - -C /mnt/UDISK/printer_data config' > k3-config-backup-$(date +%Y-%m-%d).tgz
+```
+
+### Copy
+
+The safe form works without SFTP or SCP:
+
+```bash
+for f in config/*.cfg; do
+  cat "$f" | ssh root@<printer-ip> "cat > /mnt/UDISK/printer_data/config/$(basename "$f")"
+done
+```
+
+With OpenSSH, `scp -O` uses the legacy SCP protocol and also works:
+
+```bash
+scp -O config/*.cfg root@<printer-ip>:/mnt/UDISK/printer_data/config/
+```
+
+### Restart
+
+```bash
+ssh root@<printer-ip> '/etc/init.d/klipper restart'
+```
+
+### Verify
+
+```bash
+curl -s http://<printer-ip>:7125/printer/info
+```
+
+Expected: `"state": "ready"`.
+
 ## Troubleshooting
 
 | Symptom | What to do |
