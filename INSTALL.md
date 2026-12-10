@@ -29,6 +29,23 @@ The password may be unique to your printer. Use the one shown on your display. T
 ![Password dialog](docs/images/root-4-password.jpg)
 ![Root account page with credentials](docs/images/root-5-credentials.jpg)
 
+## Quick install (one command)
+
+The printer has Python but no `wget`, `curl` or `tar`. The installer uses the Klippy Python environment and needs internet access to GitHub.
+
+1. Log in: `ssh root@<printer-ip>`.
+2. Run:
+
+```bash
+/usr/share/klippy-env/bin/python -c "import urllib.request;exec(urllib.request.urlopen('https://raw.githubusercontent.com/SinglerGold2/Creality_K3_Settings/main/scripts/install.py').read())"
+```
+
+3. Type `yes` when asked.
+
+The installer backs up the current config to `/mnt/SDCARD/k3-config-backup-<date>.tgz`, replaces the six files in `/mnt/UDISK/printer_data/config`, restarts Klipper with `/etc/init.d/klipper restart` and waits for `ready`. If Klipper does not come up, it restores the backup. Review `scripts/install.py` in the repository before running it.
+
+## Manual install
+
 ## 1. Back up the current configuration
 
 Always do this first. The archive contains the complete `config` folder:

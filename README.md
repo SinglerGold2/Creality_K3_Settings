@@ -46,7 +46,7 @@ The password may be unique to your printer. Use the one shown on your display. T
 
 ## Before you install
 
-The six files in `config/` replace the existing files of the same name in `/mnt/UDISK/printer_data/config`. There is no merge and no automatic backup. Back up the current configuration first; the command is in the install guide.
+The six files in `config/` replace the existing files of the same name in `/mnt/UDISK/printer_data/config`. There is no merge. The one-command installer makes a backup first; if you copy the files by hand, back up the configuration yourself.
 
 ## Installation
 
@@ -54,10 +54,15 @@ See [INSTALL.md](INSTALL.md) for the step-by-step guide, or [INSTALL.de.md](INST
 
 Short version:
 
-1. Back up the current `config` folder.
-2. Copy the six files from `config/` into `/mnt/UDISK/printer_data/config/`.
-3. Restart Klipper with `/etc/init.d/klipper restart`.
-4. Verify that Klipper is `ready` and the CFS box is `connect`.
+1. Enable root access on the printer display (section above).
+2. Log in: `ssh root@<printer-ip>`.
+3. Run the installer and confirm with `yes`:
+
+```bash
+/usr/share/klippy-env/bin/python -c "import urllib.request;exec(urllib.request.urlopen('https://raw.githubusercontent.com/SinglerGold2/Creality_K3_Settings/main/scripts/install.py').read())"
+```
+
+The installer backs up the current config to `/mnt/SDCARD/k3-config-backup-<date>.tgz`, replaces the six files, restarts Klipper and checks that the printer is `ready` and the CFS box is `connect`. On failure it restores the backup. The printer needs internet access to GitHub; without it, use the manual steps in the install guide.
 
 ## Important notes
 
