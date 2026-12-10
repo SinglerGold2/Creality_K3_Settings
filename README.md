@@ -1,3 +1,5 @@
+![Fluidd dashboard with the sorted macro layout](docs/images/fluidd-dashboard.jpg)
+
 # Creality K3 Klipper Configuration
 
 A function-grouped Klipper configuration for the **Creality K3 (F039)** with CFS-Nano and four nozzles.
