@@ -9,14 +9,14 @@ Diese Anleitung installiert die Konfiguration auf einem Creality K3 über SSH. D
 - Klipper, Moonraker und Fluidd laufen
 - Ein Terminal auf dem Rechner
 
-Ersetze `PRINTER` in den Befehlen durch die Adresse des Druckers, zum Beispiel `192.168.178.91`.
+Ersetze `PRINTER` in den Befehlen durch die Adresse des Druckers, zum Beispiel `192.168.1.50`.
 
 ## 1. Aktuelle Konfiguration sichern
 
 Immer zuerst. Das Archiv enthält den ganzen `config`-Ordner:
 
 ```bash
-PRINTER=192.168.178.91
+PRINTER=192.168.1.50
 ssh root@$PRINTER 'tar czf - -C /mnt/UDISK/printer_data config' > k3-config-backup-$(date +%F-%H%M).tgz
 ls -l k3-config-backup-*.tgz
 ```
@@ -80,17 +80,19 @@ In Fluidd zeigt die Makroliste nach dem Neuladen die neuen Gruppen.
 
 Das Repository enthält eine fertige Fluidd-Makroordnung: sieben Kategorien, englische Aliasse für 45 Benutzermakros und 85 ausgeblendete Systemmakros.
 
+Die Skripte laufen auf deinem Rechner, nicht auf dem Drucker. Sie sprechen Moonraker auf Port 7125 an; auf den Drucker wird nichts kopiert.
+
 Zuerst den aktuellen Stand sichern, dann anwenden:
 
 ```bash
-PRINTER=192.168.178.91 python3 fluidd/sichern.py
-PRINTER=192.168.178.91 python3 fluidd/setzen.py
+PRINTER=192.168.1.50 python3 fluidd/save.py
+PRINTER=192.168.1.50 python3 fluidd/apply.py
 ```
 
 Danach Fluidd neu laden. Rückweg:
 
 ```bash
-PRINTER=192.168.178.91 python3 fluidd/zuruecksetzen.py
+PRINTER=192.168.1.50 python3 fluidd/restore.py
 ```
 
 Die Skripte schreiben nur die Schlüssel `fluidd.macros.stored`, `fluidd.macros.categories` und `fluidd.macros.expanded` in die Moonraker-Datenbank. Klipper bleibt unberührt.
@@ -112,7 +114,7 @@ ssh root@$PRINTER '/etc/init.d/klipper restart'
 | `Can not update MCU rpi config as it is shutdown` | `/etc/init.d/klipper restart` verwenden, nicht `FIRMWARE_RESTART` |
 | CFS-Box zeigt `disconnect` | Kabel prüfen, dann den Drucker vollständig neu starten |
 | Fluidd zeigt keine Makros | Seite neu laden; Klipper-Konsole auf Konfigurationsfehler prüfen |
-| Ein Makro fehlt | `docs/BESCHREIBUNGEN.md` mit der Fluidd-Liste vergleichen |
+| Ein Makro fehlt | `docs/DESCRIPTIONS.md` mit der Fluidd-Liste vergleichen |
 | Klipper meldet einen Konfigurationsfehler | Sicherung aus Schritt 1 zurücklegen; die Meldung nennt den Abschnitt |
 
 ## Hinweise

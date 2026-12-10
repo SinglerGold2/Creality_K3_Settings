@@ -9,14 +9,14 @@ This guide installs the configuration on a Creality K3 over SSH. The printer mus
 - Klipper, Moonraker and Fluidd running
 - A terminal on your computer
 
-Replace `PRINTER` in the commands with the printer address, for example `192.168.178.91`.
+Replace `PRINTER` in the commands with the printer address, for example `192.168.1.50`.
 
 ## 1. Back up the current configuration
 
 Always do this first. The archive contains the complete `config` folder:
 
 ```bash
-PRINTER=192.168.178.91
+PRINTER=192.168.1.50
 ssh root@$PRINTER 'tar czf - -C /mnt/UDISK/printer_data config' > k3-config-backup-$(date +%F-%H%M).tgz
 ls -l k3-config-backup-*.tgz
 ```
@@ -80,17 +80,19 @@ In Fluidd the macro list should show the new groups after a page reload.
 
 The repository also contains a ready-made Fluidd macro layout: seven categories, English aliases for 45 user macros and 85 hidden system macros.
 
+Run these commands on your computer, not on the printer. They talk to Moonraker on port 7125; nothing is copied to the printer.
+
 Save your current settings first, then apply:
 
 ```bash
-PRINTER=192.168.178.91 python3 fluidd/sichern.py
-PRINTER=192.168.178.91 python3 fluidd/setzen.py
+PRINTER=192.168.1.50 python3 fluidd/save.py
+PRINTER=192.168.1.50 python3 fluidd/apply.py
 ```
 
 Reload Fluidd. To undo:
 
 ```bash
-PRINTER=192.168.178.91 python3 fluidd/zuruecksetzen.py
+PRINTER=192.168.1.50 python3 fluidd/restore.py
 ```
 
 The scripts only write the keys `fluidd.macros.stored`, `fluidd.macros.categories` and `fluidd.macros.expanded` in the Moonraker database. They do not change Klipper.
@@ -112,7 +114,7 @@ ssh root@$PRINTER '/etc/init.d/klipper restart'
 | `Can not update MCU rpi config as it is shutdown` | Use `/etc/init.d/klipper restart`, not `FIRMWARE_RESTART` |
 | CFS box shows `disconnect` | Check the box cable, then power-cycle the printer |
 | Fluidd shows no macros | Reload the page; check the Klipper console for configuration errors |
-| A macro is missing | Compare `docs/BESCHREIBUNGEN.md` with the Fluidd macro list |
+| A macro is missing | Compare `docs/DESCRIPTIONS.md` with the Fluidd macro list |
 | Klipper reports a config error | Restore the backup from step 1; the error text names the section |
 
 ## Notes

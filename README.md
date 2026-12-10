@@ -14,7 +14,7 @@ The configuration was rebuilt from the vendor files without changing a single va
 | `config/sensorless.cfg` | Sensorless homing helpers |
 | `config/printer_params.cfg` | Product parameters and fan feedback |
 | `config/motor_control.cfg` | Motor control options (not included by default) |
-| `fluidd/makros.json` | Fluidd macro categories, aliases and visibility |
+| `fluidd/macros.json` | Fluidd macro categories, aliases and visibility |
 | `docs/` | Change list, verification report and macro descriptions |
 
 ## Compatibility
@@ -48,12 +48,12 @@ Short version:
 
 ## Fluidd macros
 
-`fluidd/makros.json` contains seven categories, 45 visible macros with English aliases, and 85 hidden system macros. Fluidd stores this in the Moonraker database under `fluidd.macros.*`. The scripts in `fluidd/` can save, apply and restore the settings:
+`fluidd/macros.json` contains seven categories, 45 visible macros with English aliases, and 85 hidden system macros. Fluidd stores this in the Moonraker database under `fluidd.macros.*`. The scripts in `fluidd/` can save, apply and restore the settings:
 
 ```bash
-PRINTER=192.168.178.91 python3 fluidd/sichern.py
-PRINTER=192.168.178.91 python3 fluidd/setzen.py
-PRINTER=192.168.178.91 python3 fluidd/zuruecksetzen.py
+PRINTER=192.168.1.50 python3 fluidd/save.py
+PRINTER=192.168.1.50 python3 fluidd/apply.py
+PRINTER=192.168.1.50 python3 fluidd/restore.py
 ```
 
 ## Repository layout
@@ -67,7 +67,7 @@ tools/     Optional install helper
 
 ## Verification
 
-The change list in `docs/AENDERUNGEN.md` shows every moved section and every translated comment. `docs/VERGLEICH.md` documents that the code lines are unchanged: 546 lines in `printer.cfg`, 1843 in `gcode_macro.cfg`, 206 in `box.cfg`, 155 in `sensorless.cfg`, 18 in `printer_params.cfg` and 67 in `motor_control.cfg`, excluding comments and macro descriptions.
+The change list in `docs/CHANGES.md` shows every moved section and every translated comment. `docs/COMPARISON.md` documents that the code lines are unchanged: 546 lines in `printer.cfg`, 1843 in `gcode_macro.cfg`, 206 in `box.cfg`, 155 in `sensorless.cfg`, 18 in `printer_params.cfg` and 67 in `motor_control.cfg`, excluding comments and macro descriptions.
 
 ## Credits
 

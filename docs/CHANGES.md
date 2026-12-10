@@ -1,6 +1,6 @@
 # K3-Konfiguration: Änderungsliste
 
-Stand: 2026-12-10. Grundlage: Original und neu im Arbeitsordner. Keine Codezeile geändert; Beschreibungen ergänzt, Liste in `BESCHREIBUNGEN.md`.
+Stand: 2026-12-10. Grundlage: Original und neu im Arbeitsordner. Keine Codezeile geändert; Beschreibungen ergänzt, Liste in `DESCRIPTIONS.md`.
 
 ## printer.cfg
 
