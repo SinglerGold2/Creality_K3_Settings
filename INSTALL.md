@@ -192,6 +192,18 @@ curl -s http://<printer-ip>:7125/printer/info
 
 Expected: `"state": "ready"`.
 
+## Camera (optional)
+
+The K3 camera is a Creality WebRTC camera, not an MJPEG stream. Fluidd cannot play it directly, so the repository includes a small player page and an installer.
+
+Run this on the printer:
+
+```bash
+/usr/share/klippy-env/bin/python -c "import urllib.request;exec(urllib.request.urlopen('https://raw.githubusercontent.com/SinglerGold2/Creality_K3_Settings/main/scripts/install-camera.py').read())"
+```
+
+The installer writes the player to the printer's video folder and registers it in Moonraker with the printer's own address. No external server is needed. Re-run it if the printer's IP address changes. Reload Fluidd; the camera appears as "Creality CAM".
+
 ## Troubleshooting
 
 | Symptom | What to do |

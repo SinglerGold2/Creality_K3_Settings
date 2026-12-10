@@ -66,6 +66,18 @@ Short version:
 
 The installer replaces the six files, restarts Klipper and checks that the printer is `ready` and the CFS box is `connect`. The printer needs internet access to GitHub; without it, use the manual steps in the install guide. On Windows, WinSCP can copy the files with the **SCP** protocol. On macOS and Linux, use the terminal: the K3 has no SFTP, so Finder, Cyberduck, FileZilla and Nautilus cannot connect. Both walkthroughs are in `INSTALL.md` and `INSTALL.de.md`.
 
+## Camera
+
+The K3 camera is a Creality WebRTC camera, not an MJPEG stream. Fluidd cannot play it directly, so the repository includes a small player page and an installer.
+
+Run this on the printer:
+
+```bash
+/usr/share/klippy-env/bin/python -c "import urllib.request;exec(urllib.request.urlopen('https://raw.githubusercontent.com/SinglerGold2/Creality_K3_Settings/main/scripts/install-camera.py').read())"
+```
+
+The installer writes the player to the printer's video folder and registers it in Moonraker with the printer's own address. No external server is needed. Re-run it if the printer's IP address changes. Reload Fluidd; the camera appears as "Creality CAM".
+
 ## Important notes
 
 - **Back up first.** Save your current configuration before installing. If something goes wrong, copy the old files back.
@@ -80,6 +92,7 @@ The installer replaces the six files, restarts Klipper and checks that the print
 ```text
 config/    Klipper configuration files
 docs/      Change list, verification, macro descriptions, Moonraker notes and screenshots
+scripts/   Installers for the printer (configuration and camera)
 tools/     Optional install helper
 ```
 
