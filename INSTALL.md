@@ -194,15 +194,14 @@ Expected: `"state": "ready"`.
 
 ## Camera (optional)
 
-The K3 camera is a Creality WebRTC camera, not an MJPEG stream. Fluidd cannot play it directly, so the repository includes a small player page and an installer.
+The K3 camera is a Creality WebRTC camera. Use go2rtc on any always-on host in the same network:
 
-Run this on the printer:
-
-```bash
-/usr/share/klippy-env/bin/python -c "import urllib.request;exec(urllib.request.urlopen('https://raw.githubusercontent.com/SinglerGold2/Creality_K3_Settings/main/scripts/install-camera.py').read())"
+```yaml
+streams:
+  k3: webrtc:http://<printer-ip>:8000/call/webrtc_local#format=creality
 ```
 
-The installer writes the player to the printer's video folder and registers it in Moonraker with the printer's own address. No external server is needed. Re-run it if the printer's IP address changes. Reload Fluidd; the camera appears as "Creality CAM".
+In Fluidd add a camera of type **WebRTC (go2rtc)** with the stream URL `http://<go2rtc-host>:1984/stream.html?src=k3`. See [docs/GO2RTC.md](docs/GO2RTC.md) for the full guide.
 
 ## Troubleshooting
 
