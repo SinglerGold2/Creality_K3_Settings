@@ -42,13 +42,13 @@ Der Drucker hat Python, aber kein `wget`, `curl` oder `tar`. Der Installer nutzt
 
 3. Mit `yes` bestätigen.
 
-Der Installer sichert die aktuelle Konfiguration nach `/mnt/SDCARD/k3-config-backup-<Datum>.tgz`, ersetzt die sechs Dateien in `/mnt/UDISK/printer_data/config`, startet Klipper mit `/etc/init.d/klipper restart` neu und wartet auf `ready`. Kommt Klipper nicht hoch, stellt er die Sicherung zurück. Vor dem Ausführen `scripts/install.py` im Repository ansehen.
+Der Installer speichert die sechs neuen Dateien nach `/mnt/SDCARD/k3-config-installed-<Datum>.tgz`, ersetzt die sechs Dateien in `/mnt/UDISK/printer_data/config`, startet Klipper mit `/etc/init.d/klipper restart` neu und wartet auf `ready`. Die aktuelle Konfiguration wird weder gesichert noch zurückgestellt. Kommt Klipper nicht hoch, die eigene Kopie oder das Firmware-Original zurücklegen. Vor dem Ausführen `scripts/install.py` im Repository ansehen.
 
 ## Manuelle Installation
 
-## 1. Aktuelle Konfiguration sichern
+## 1. Eigene Änderungen sichern (optional)
 
-Immer zuerst. Das Archiv enthält den ganzen `config`-Ordner:
+Wer die Konfiguration selbst geändert hat, sichert sie jetzt. Das Hersteller-Original wird einmal pro Firmware-Version direkt nach dem Update festgehalten. Das Archiv enthält den ganzen `config`-Ordner:
 
 ```bash
 PRINTER=192.168.1.50
