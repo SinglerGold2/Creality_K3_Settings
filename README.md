@@ -72,13 +72,14 @@ The installer replaces the six files, restarts Klipper and checks that the print
 - On this firmware, `FIRMWARE_RESTART` can fail with `Can not update MCU rpi config as it is shutdown`. Use `/etc/init.d/klipper restart` instead.
 - After a restart, check that the CFS box is connected. If it is not, power-cycle the printer.
 - `motor_control.cfg` is copied but not included by default; the include line in `printer.cfg` is commented out.
+- There is no `moonraker.conf` in this repository. Moonraker reads `/usr/share/moonraker/moonraker.conf`; a file in `printer_data/config` would be ignored. See `docs/MOONRAKER.md`.
 - The configuration is built for the K3 with the four-nozzle tool changer. Do not mix it with files from another firmware version.
 
 ## Repository layout
 
 ```text
 config/    Klipper configuration files
-docs/      Change list, verification, macro descriptions and screenshots
+docs/      Change list, verification, macro descriptions, Moonraker notes and screenshots
 tools/     Optional install helper
 ```
 
